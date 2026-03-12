@@ -1,5 +1,6 @@
 package repository;
 
+import exception.InvalidProductException;
 import model.Product;
 
 import java.util.ArrayList;
@@ -20,9 +21,11 @@ public class ProductRepository {
         return products;
     }
 
-    public static Product updateQuantity(){
+    public static Product updateQuantity(int id, int quantity){
         for (Product product : products) {
-            product.setQuantity(product.getQuantity() + 1);
+            if (product.getId() == id) {
+                product.setQuantity(product.getQuantity() + quantity);
+            }
         }
         return products.get(0);
     }

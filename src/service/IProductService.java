@@ -5,7 +5,7 @@ import model.Product;
 
 public interface IProductService {
     void addProduct(Product product) throws InvalidProductException;
-    void displayProduct(Product product);
-    void updateQuantityById(int id) throws InvalidProductException;
-    void deleteProductByQuantityZero(Product product);
+    void displayProduct();
+    void updateQuantityById(int id, int quantity) throws InvalidProductException;
+    void deleteProductByQuantityZero();
 }

@@ -1,8 +1,14 @@
+import model.Product;
+import service.ProductService;
+
 import java.util.Scanner;
+
+import static repository.ProductRepository.products;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
+    static ProductService productService = new ProductService();
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         while (true) {
@@ -17,17 +23,37 @@ public class Main {
             int choice = Integer.parseInt(sc.nextLine());
             switch (choice) {
                 case 1:
-
+                    System.out.print("Nhập ID: ");
+                    int id = Integer.parseInt(sc.nextLine());
+                    System.out.print("Nhập tên sản phẩm: ");
+                    String name = sc.nextLine();
+                    System.out.print("Nhập giá: ");
+                    double price = Double.parseDouble(sc.nextLine());
+                    System.out.print("Nhập số lượng: ");
+                    int quantity = Integer.parseInt(sc.nextLine());
+                    System.out.print("Category: ");
+                    String category = sc.nextLine();
+                    Product product = new Product(id, name, price, quantity, category);
+                    products.add(product);
                     break;
                 case 2:
+                    productService.displayProduct();
                     break;
                 case 3:
+                    System.out.print("Nhập id muốn cập nhật: ");
+                    int findId = Integer.parseInt(sc.nextLine());
+                    System.out.print("Nhập số lượng muốn thêm: ");
+                    int quantityBonus = Integer.parseInt(sc.nextLine());
+                    productService.updateQuantityById(findId, quantityBonus);
                     break;
                 case 4:
+                    productService.deleteProductByQuantityZero();
                     break;
                 case 5:
-                    break;
+                    System.out.println("Đã thoát chương trình");
+                    return;
                 default:
+                    System.out.println("Lựa chọn không hợp lệ");
                     break;
             }
         }

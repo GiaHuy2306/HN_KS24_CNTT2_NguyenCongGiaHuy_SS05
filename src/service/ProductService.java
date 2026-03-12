@@ -27,19 +27,25 @@ public class ProductService implements IProductService {
     }
 
     @Override
-    public void displayProduct(Product product) {
+    public void displayProduct() {
         productRepository.findAll().forEach(System.out::println);
     }
 
     @Override
-    public void updateQuantityById(int id) throws InvalidProductException {
+    public void updateQuantityById(int id, int quantity) throws InvalidProductException {
         if (!ProductRepository.findById(id).equals(id)) {
             throw new InvalidProductException("Không tìm thấy ID sản phẩm");
         }
+        ProductRepository.updateQuantity(id, quantity);
+        System.out.println("Cập nhật thành công");
     }
 
     @Override
-    public void deleteProductByQuantityZero(Product product) {
-        for ()
+    public void deleteProductByQuantityZero() {
+        for (Product p : productRepository.findAll()) {
+            if (p.getQuantity() == 0) {
+                ProductRepository.products.remove(p);
+            }
+        }
     }
 }
